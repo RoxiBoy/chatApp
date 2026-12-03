@@ -1,1 +1,10 @@
-/client/node_modules/
+node_modules/
+client/node_modules/
+server/node_modules/
+client/dist/
+server/dist/
+server/.env
+server/data/
+.env
+.DS_Store
+*.log
