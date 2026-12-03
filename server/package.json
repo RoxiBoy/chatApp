@@ -12,6 +12,9 @@
   "author": "",
   "license": "ISC",
   "description": "SecureChat API with encrypted messaging, approvals and group chats",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",

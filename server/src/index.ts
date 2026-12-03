@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import fs from "fs";
 import http from "http";
+import mongoose from "mongoose";
 import path from "path";
 import { Server } from "socket.io";
 import { config } from "./config";
@@ -35,6 +36,7 @@ async function main(): Promise<void> {
   };
 
   const app = express();
+  app.set("trust proxy", 1);
   app.use(cors(corsOptions));
   app.use(express.json({ limit: "1mb" }));
 
@@ -58,6 +60,10 @@ async function main(): Promise<void> {
     app.get(/^(?!\/api|\/socket\.io).*/, (_req, res) => {
       res.sendFile(path.join(clientDist, "index.html"));
     });
+  } else {
+    console.warn(
+      "Client build not found. Run `npm run build` from the repository root to serve the web app from this server.",
+    );
   }
 
   app.use("/api", (_req, res) => {
@@ -71,6 +77,19 @@ async function main(): Promise<void> {
     console.log(`SecureChat API listening on http://localhost:${config.port}`);
     console.log(`Allowed client origin: ${config.clientOrigin}`);
   });
+
+  function shutdown(signal: string): void {
+    console.log(`${signal} received. Shutting down…`);
+    io.close();
+    server.close(() => {
+      void mongoose.disconnect().finally(() => process.exit(0));
+    });
+    // Do not hang forever if a connection refuses to close.
+    setTimeout(() => process.exit(1), 10000).unref();
+  }
+
+  process.once("SIGTERM", () => shutdown("SIGTERM"));
+  process.once("SIGINT", () => shutdown("SIGINT"));
 }
 
 main().catch((error: unknown) => {

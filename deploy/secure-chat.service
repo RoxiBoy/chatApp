@@ -1,0 +1,19 @@
+[Unit]
+Description=SecureChat Node.js server
+After=network.target
+
+[Service]
+Type=simple
+# Change this if you use Amazon Linux (ec2-user) or another user.
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/secure-chat/server
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

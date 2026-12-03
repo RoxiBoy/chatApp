@@ -41,7 +41,7 @@ async function request<T>(
   } catch {
     throw new ApiError(
       0,
-      "Could not reach the server. Is it running on port 4000?",
+      "Could not reach the server. Is it running on port 6000?",
     );
   }
 

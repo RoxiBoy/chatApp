@@ -139,7 +139,7 @@ async function main() {
           ...process.env,
           MONGODB_URI: uri,
           PORT: String(PORT),
-          CLIENT_ORIGIN: "http://localhost:5173",
+          CLIENT_ORIGIN: "http://localhost:6001",
           ADMIN_USERNAME: "admin",
           ADMIN_PASSWORD: "Admin@12345",
           ADMIN_DISPLAY_NAME: "Administrator",

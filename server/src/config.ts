@@ -35,8 +35,8 @@ const rawEncryptionKey = persistentSecret(
 );
 
 export const config = {
-  port: Number(process.env.PORT || 4000),
-  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  port: Number(process.env.PORT || 6000),
+  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:6001",
   mongodbUri: (process.env.MONGODB_URI || "").trim(),
   jwtSecret: persistentSecret("jwt.secret", process.env.JWT_SECRET),
   // Always derive a 32-byte key so any passphrase can be supplied via env.

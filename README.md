@@ -67,8 +67,8 @@ You can also set `JWT_SECRET` and `MESSAGE_ENCRYPTION_KEY`. If you leave them em
 npm run dev
 ```
 
-- Client: http://localhost:5173
-- API: http://localhost:4000
+- Client: http://localhost:6001
+- API: http://localhost:6000
 
 Or run the two apps separately:
 
@@ -94,7 +94,11 @@ npm run build
 npm start
 ```
 
-The server serves the built client from `client/dist` when it exists, so the whole app runs on `http://localhost:4000`. Set `CLIENT_ORIGIN` to your public origin if it differs from `http://localhost:5173`, and use HTTPS/WSS in front of the server in production.
+The server serves the built client from `client/dist` when it exists, so the whole app runs on `http://localhost:6000`. Set `CLIENT_ORIGIN` to your public origin if it differs from `http://localhost:6001`, and use HTTPS/WSS in front of the server in production.
+
+## Deployment
+
+For a complete AWS EC2 walkthrough (security groups, Node/Nginx setup, systemd, HTTPS, Atlas network access, and updates), see [`DEPLOYMENT.md`](./DEPLOYMENT.md). Ready-to-copy service and Nginx configs are in [`deploy/`](./deploy).
 
 ## Smoke test
 
